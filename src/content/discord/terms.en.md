@@ -6,7 +6,7 @@ If you do not agree to these Terms, do not use the Service.
 
 ## 1. Description of the Service
 
-The Bot's function is to automatically send (push) messages to designated Discord channels at the times and frequency configured by a server administrator. We may add, modify, or remove features at any time.
+The Bot sends messages to designated Discord channels at the times and frequency set by a server administrator. It can also read course task threads designated by an administrator, record check-ins based on students' messages, and display check-in progress and statistics. We may add, modify, or remove features at any time. Please see the Service's Privacy Policy for details about data processing.
 
 ## 2. Eligibility
 
@@ -43,7 +43,7 @@ The intellectual property rights in the Service itself (including code, trademar
 
 ## 7. Disclaimer
 
-The Service is provided on an "AS IS" and "AS AVAILABLE" basis, without warranties of any kind, whether express or implied. We do not warrant that the Service will be uninterrupted, error-free, deliver messages on time, or be completely secure. Scheduled messages may be delayed, fail, or not be delivered due to the Discord platform, network conditions, or other factors beyond our control.
+The Service is provided on an "AS IS" and "AS AVAILABLE" basis, without warranties of any kind, whether express or implied. We do not warrant that the Service will be uninterrupted, error-free, deliver messages on time, update check-in records immediately, or be completely secure. Scheduled messages and check-in statistics may be delayed, fail, or be incomplete due to the Discord platform, network conditions, scan intervals, or other factors beyond our control.
 
 ## 8. Limitation of Liability
 

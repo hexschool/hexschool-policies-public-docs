@@ -29,7 +29,7 @@ export const products = [
     summary: 'Discord 伺服器機器人的服務條款與隱私權政策。',
     summaryEn: 'Terms of Service and Privacy Policy for the Discord server bot.',
     // 此產品文件的最後更新日期
-    effectiveDate: '2026-06-15',
+    effectiveDate: '2026-11-12',
     // 此產品提供哪些文件，以及各語系的 meta description（標題沿用 docTitles，必要時可加 title 覆寫）
     docs: {
       terms: {

@@ -10,27 +10,31 @@ The data controller for this Service is Hexschool. If you have any questions abo
 
 ## 2. Scope of the Service
 
-The Bot's function is to automatically send (push) messages to designated Discord channels at the times and frequency configured by a server administrator. The Bot does not provide any other features that require reading or analyzing user content.
+The Bot provides scheduled messaging and course check-ins. It sends messages to designated Discord channels at the times and frequency set by an administrator. It also periodically reads task threads designated by an administrator and records whether a student posted within the applicable check-in window. Check-ins are determined from the message author and time; the Bot does not analyze the meaning of students' messages.
 
 ## 3. Data We Process
 
-To provide the scheduled-message feature, we process the following data:
+To provide scheduled messaging and course check-ins, we process the following data:
 
 - Discord server (Guild) and channel identifiers, and the scope of permissions granted to the Bot
-- Schedule content configured by an administrator: message text, target channel, send time, and frequency
+- Message schedules configured by an administrator: message text, attachments, target channel, send time, and frequency
+- Check-in schedules configured by an administrator: designated channel, activity period, task filters, and check-in rules
+- Task thread identifiers, links, creation times, and the title and content of each thread's starter message
+- Messages and author information retrieved when scanning designated task threads; check-ins are determined from the author, message time, and task, but students' full message text is not saved in check-in records
+- Check-in records: a student's Discord user ID, username, display name, avatar URL, task, and time of the first qualifying message
 - Execution logs: the time of each send, success or failure status, the link to the sent message, and error messages on failure
 - System logs generated for operations and debugging (e.g. timestamps, error messages)
 
-## 4. Data We Do NOT Collect
+## 4. Limits on Data Use
 
-For the avoidance of doubt, the Bot does **not**:
+For clarity, the Bot:
 
-- Read, store, or analyze chat messages or direct messages between server members
-- Collect Discord users' profile data to build user profiles
-- Sell, rent, or trade any data to third parties
-- Use data for advertising or behavioral tracking
+- Does not read students' direct messages for check-ins; the check-in feature scans only task threads designated by an administrator
+- Does not use members' online, offline, or activity status (Presence) data
+- Does not save students' full message text in check-in records
+- Does not sell or rent the data it obtains or use it for advertising or cross-service tracking
 
-In other words, the Bot only "sends" messages configured by an administrator; it does not actively "read" other members' messages in a channel.
+The check-in pages and their public query endpoints do not require sign-in. Anyone with a page link can view task information and students' Discord IDs, names, avatars, check-in dates and times, completion counts, and rankings. Students' full message text is not displayed on the check-in pages.
 
 ## 5. How We Use Data
 
@@ -38,23 +42,25 @@ We use the data described above for the following purposes:
 
 - To send scheduled messages at the times and channels you specify
 - To record send results for lookup and debugging
+- To identify course tasks and student check-ins, and calculate and display progress, streaks, and rankings
 - To maintain the stability and security of the Service and troubleshoot issues
 - To comply with legal obligations
 
 ## 6. Third-Party Services
 
-The Service operates on the **Discord** platform. To deliver messages, the necessary data (server/channel identifiers and the message content to be sent) is passed to Discord. Discord's handling of data is governed by its own privacy policy, which we recommend you review:
+The Service operates on **Discord**. To send scheduled messages, the necessary channel identifiers, message content, and attachments are passed to Discord. To provide check-ins, the Service retrieves designated task threads and messages from Discord. Discord handles data under its own privacy policy, which we recommend you review:
 
 - Discord Privacy Policy: <https://discord.com/privacy>
 
-Other than Discord, the Service does not use any third-party services to process your data. In addition, we may disclose necessary data where required by law or to protect the rights, property, and safety of the Service or others.
+Schedule, task, and check-in data is stored in the database used by the Service, outside Discord. Scheduled-message images uploaded through the Service are stored using Google Firebase Storage and may be available through public URLs for display in messages. If database backups are enabled, backup data is also stored there as non-public files. These storage services are used to provide and maintain the Service. In addition, we may disclose necessary data where required by law or to protect the rights, property, and safety of the Service or others.
 
 ## 7. Data Retention
 
-- **Schedule configuration**: retained until the schedule is deleted, or the Bot is removed from the server.
+- **Message and check-in schedules**: retained until the relevant schedule is deleted.
+- **Task threads and check-in records**: retained until the relevant check-in schedule is deleted or an applicable deletion request is handled. Students' full message text is processed temporarily during scans and is not saved as a check-in record; task starter message content is retained as task data. If database backups exist, backup copies are deleted when their configured retention period ends.
 - **Execution logs and system logs**: retained for a reasonable period for operational purposes, then deleted or anonymized.
 
-After the Bot is removed from a server, we will delete the configuration data related to that server within a reasonable period.
+Removing the Bot from a server stops further reading and sending, but does not automatically delete stored historical data. To request deletion, please use the contact details below.
 
 ## 8. Data Security
 
@@ -62,7 +68,7 @@ We adopt reasonable technical and organizational measures to protect data, inclu
 
 ## 9. Your Rights
 
-To the extent permitted by applicable law, you may request access to, correction of, or deletion of the data we hold relating to your server. To exercise these rights, please email service@hexschool.com. A server administrator may also remove the Bot from the server at any time to stop further data processing.
+To the extent permitted by applicable law, you may request access to, correction of, or deletion of data we hold about you or a server you manage, including check-in records. To exercise these rights, please email service@hexschool.com. A server administrator may also delete relevant schedules or remove the Bot from the server to stop further processing.
 
 ## 10. Children's Privacy
 
